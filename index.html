@@ -1,0 +1,24 @@
+else if(r==='s'){h+='<p>منو تقتل؟</p>';choose(others)}
+else if(r==='d'){h+='<p>منو تحمي؟</p>';choose(L,'ما أحمي',i=>` 🛡️ ${prot[i]||0}/2`,i=>(prot[i]||0)>=2)}
+else if(r==='t'){h+='<p>منو تفحص؟</p>';choose(others);if(my&&my!=='-'){const targetRole=g.roles[my];h+=`<p class="big">${maf(targetRole)||targetRole==='s'?'نعم، قاتل':'لا، مو قاتل'}</p>`}}
+else if(r==='w'&&!g.witch){h+='<p>منو ترجعين للحياة؟</p>';choose((g.recent||[]).filter(i=>!g.alive[i]),'ما أرجع أحد')}
+else if(r==='n'&&!g.shot?.[me]){h+='<p>تطلق؟</p>';choose(others,'ما أطلق')}
+else{h+='<p>منو تشك بيه؟ (ما يأثر)</p>';choose(others)}
+if(mate&&g.alive[mate]){const x=act(g,mate);if(x)h+=`<p>شريكك اختار: ${nm(x)}</p>`}}}
+if(g.ph==='drag'){h+=`<p>${esc(g.msg)}<br>المتفجر يختار منو يسحب</p>`;if(g.bomb===me)choose(L,'ما أسحب')}
+if(['talk','open','vote1'].includes(g.ph))h+=`<p>${esc(g.msg)}${g.sil?'<br>المسكوت: '+nm(g.sil):''}</p>`;
+if(g.ph!=='night'&&g.ph!=='role'){if(g.back)h+=`<p>رجع للحياة: ${esc(g.back)}</p>`;if(g.mayor)h+=`<p>العمدة: ${nm(g.mayor)} (صوته 3)</p>`;else if(r==='m'&&live){h+='<button id="my">أنا العمدة، اكشف ورقتي</button>';btn.push(['my',()=>api('/rev','PUT',{id:me,r:g.rid}).catch(()=>alert('حاول مرة ثانية'))])}}
+if(g.ph==='talk'){const t=(g.order||[])[g.turn];h+=`<p class="big">دور ${nm(t)}</p>`;if(t===me){h+='<button id="dn">خلصت</button>';btn.push(['dn',()=>send('-')])}}
+if(g.ph==='open')h+='<p class="big">نقاش مفتوح</p>';
+if(g.ph==='defend')h+=`<p class="big">${nm(g.acc[g.acc.length-1])} يدافع عن نفسه</p>`;
+if(g.ph.startsWith('vote')||g.ph==='final'){h+=`<p>${g.ph==='final'?'التصويت النهائي، لازم تختار':g.ph==='vote2'?'صوّت من جديد (تگدر تغيّر)':'صوّت'}</p>`;if(live)choose((g.ph==='final'?g.acc:L).filter(i=>i!==me))}
+}
+$('v').innerHTML=h;
+btn.forEach(([id,f])=>$(id)&&($(id).onclick=f));
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>send(b.dataset.v));
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{hold=g.step+':'+b.dataset.k;sig='';draw()});
+document.querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>{C[e.dataset.c]=Math.max(0,Math.min(+e.max,+e.value||0));if(isHost)api('/g/cfg','PUT',{T,C}).catch(()=>{})});
+document.querySelectorAll('[data-t]').forEach(e=>e.onchange=()=>{T[e.dataset.t]=+e.value||T[e.dataset.t];if(isHost)api('/g/cfg','PUT',{T,C}).catch(()=>{})});
+}
+home();
+</script></body></html>
