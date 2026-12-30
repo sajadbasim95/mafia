@@ -1,6 +1,151 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>مافيا العراق</title>
+<style>body{margin:0;background:#12151c;color:#eee;font:17px/1.7 system-ui}main{max-width:440px;margin:auto;padding:14px}
+button,input{font:inherit;width:100%;box-sizing:border-box;margin:5px 0;padding:11px;border-radius:8px;border:1px solid #556;background:#232a38;color:#fff}
+button.on{background:#b8434b}.big{font-size:28px;text-align:center}#tm{font-size:32px;text-align:center;color:#e0ad58}
+table{width:100%;border-collapse:collapse;text-align:center}td,th{border:1px solid #445;padding:4px}small{color:#aab}</style></head>
+<body><main><div id="tm"></div><div id="v"></div></main><script>
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
+const R={k:'مافيا (قاتل)',q:'مافيا (مسكّت)',s:'قاتل متسلسل',j:'مهرج',d:'طبيب',t:'محقق',n:'قناص',b:'متفجر',w:'ساحرة',m:'عمدة',c:'مواطن'};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const ls=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
+let DB=Q.get('db')||ls('mdb')||'',room=Q.get('room')||'',me=ls('mid')||Math.random().toString(36).slice(2,10);ls('mid',me);
+let D={},sig='',step=-1,until=0,busy=false,joined=false,T={talk:60,open:180,vote:30,def:45},C={d:1,s:1,n:1,b:1,j:0,w:0,m:0},hold='';
+const api=async(p,m,b)=>{const r=await fetch(`${DB}/rooms/${room}${p}.json`,{method:m||'GET',body:b===undefined?undefined:JSON.stringify(b),cache:'no-store'});if(!r.ok)throw 1;return r.json()};
+const P=()=>D.players||{},G=()=>D.g,nm=i=>esc(P()[i]?.n||'؟');
+const alive=g=>Object.keys(g.alive||{}),maf=r=>r==='k'||r==='q';
+const who=(g,r)=>alive(g).filter(i=>g.roles[i]===r);
+function home(err){
+$('v').innerHTML=`<p class="big">مافيا العراق</p><small>${err||''}</small>
+${DB&&Q.get('db')?'':`<input id="db" dir="ltr" placeholder="رابط قاعدة البيانات" value="${esc(DB)}">`}
+<input id="nn" placeholder="اسمك" maxlength="14" value="${esc(ls('mn')||'')}">
+<input id="rc" placeholder="رمز الغرفة (للانضمام)" inputmode="numeric" value="${esc(room)}">
+<button id="jn">انضم</button><button id="mk">سوّي غرفة جديدة</button>`;
+$('jn').onclick=()=>enter(false);$('mk').onclick=()=>enter(true);
+}
+async function enter(create){
+const n=$('nn').value.trim();if($('db'))DB=$('db').value.trim().replace(/\/+$/,'');
+room=create?String(1000+Math.random()*9000|0):$('rc').value.trim();
+if(!n||!DB||!room)return alert('اكتب الاسم ورابط القاعدة ورمز الغرفة');
+try{const x=await api('');if(!create&&!x)return alert('ماكو غرفة بهذا الرمز');
+if(create)await api('','PUT',{g:{host:me,ph:'lobby',step:0}});
+await api('/players/'+me,'PUT',{n});ls('mn',n);ls('mdb',DB);joined=true;
+navigator.wakeLock?.request('screen').catch(()=>{});loop()}catch(e){alert('ما گدرت أتصل بقاعدة البيانات')}
+}
+async function loop(){
+if(!busy){busy=true;try{D=await api('')||{};const g=G();if(g){
+if(g.step!==step){step=g.step;until=g.sec?Date.now()+g.sec*1000:0}
+if(g.host===me)await host(g);draw()}}catch(e){}busy=false}
+$('tm').textContent=until?Math.max(0,Math.ceil((until-Date.now())/1000)):'';
+setTimeout(loop,1000);
+}
+const send=async v=>{const a={s:G().step,v};(D.a||(D.a={}))[me]=a;draw();try{await api('/a/'+me,'PUT',a)}catch(e){alert('ما وصل اختيارك، حاول مرة ثانية');delete D.a[me]}};
+const act=(g,i)=>{const a=D.a?.[i];return a&&a.s===g.step?a.v:null};
+async function go(g,ph,sec){g.ph=ph;g.sec=sec||0;g.step++;until=sec?Date.now()+sec*1000:0;step=g.step;await api('/g','PUT',g)}
+function deal(g){
+const ids=Object.keys(P()),n=ids.length,r=['k','q','t'];
+for(const x in C)for(let i=0;i<C[x];i++)r.push(x);
+if(r.length>n){alert('الأدوار '+r.length+' أكثر من اللاعبين '+n);return false}
+while(r.length<n)r.push('c');for(let i=n-1;i;i--){const x=Math.random()*(i+1)|0;[r[i],r[x]]=[r[x],r[i]]}
+g.roles={};g.alive={};ids.forEach((id,i)=>{g.roles[id]=r[i];g.alive[id]=1});
+g.prot={};g.defended={};g.shot={};g.night=1;g.sil='';g.msg='';g.result='';g.bombs=[];g.recent=[];g.back='';g.witch=0;g.mayor='';g.rid=Math.random();return true;
+}
+function finish(g,title,ids,v){
+const h={};Object.keys(g.roles).forEach(i=>h[i]=0);ids.forEach(i=>h[i]=v);
+g.hist=(g.hist||[]).concat([h]);g.result=title;return go(g,'end');
+}
+function check(g){
+const L=alive(g),m=L.filter(i=>maf(g.roles[i])).length,s=who(g,'s'),all=Object.keys(g.roles),team=f=>all.filter(i=>f(g.roles[i]));
+if(!L.length)return finish(g,'ماتوا الكل',[],0);
+if(!m&&!s.length)return finish(g,'فاز المواطنون',team(r=>'dtnbcwm'.includes(r)),1);
+if(s.length&&L.length<=2)return finish(g,'فاز المتسلسل',s,3);
+if(m&&L.length-m<=2)return finish(g,'فازت المافيا',team(maf),2);
+}
+async function kill(g,ids,next){
+ids=[...new Set(ids)].filter(i=>g.alive[i]);ids.forEach(i=>delete g.alive[i]);g.recent=(g.recent||[]).concat(ids);
+g.msg=ids.length?'مات: '+ids.map(i=>P()[i]?.n).join('، '):'ما مات أحد';g.next=next;
+g.bombs=ids.filter(i=>g.roles[i]==='b');return drag(g);
+}
+function drag(g){
+g.bombs=g.bombs||[];
+if(g.bombs.length&&alive(g).length){g.bomb=g.bombs.shift();return go(g,'drag',20)}
+return after(g);
+}
+async function after(g){
+const f=check(g);if(f)return f;
+if(g.next==='night'){g.night++;g.sil='';return go(g,'night',45)}
+g.order=alive(g).filter(i=>i!==g.sil);g.turn=0;return go(g,'talk',T.talk);
+}
+function topVote(g,only){
+const c={};alive(g).forEach(i=>{const v=act(g,i);if(v&&g.alive[v]&&v!==i&&(!only||only.includes(v)))c[v]=(c[v]||0)+(i===g.mayor?3:1)});
+const max=Math.max(0,...Object.values(c)),w=Object.keys(c).filter(i=>c[i]===max);return w.length===1?w[0]:null;
+}
+function judge(g,w){
+if(g.roles[w]==='j'){delete g.alive[w];return finish(g,'فاز المهرج',[w],3)}
+if(g.defended[w]||w===g.sil)return kill(g,[w],'night');
+g.defended[w]=1;g.acc=(g.acc||[]).concat(w);return go(g,'defend',T.def);
+}
+async function host(g){
+if(g.ph==='lobby'||g.ph==='end'||g.ph==='over')return;
+g.shot=g.shot||{};g.alive=g.alive||{};g.prot=g.prot||{};g.defended=g.defended||{};
+const rv=D.rev;if(rv&&!g.mayor&&rv.r===g.rid&&g.roles[rv.id]==='m'&&g.alive[rv.id]){g.mayor=rv.id;await api('/g','PUT',g)}
+const late=until&&Date.now()>=until,L=alive(g),all=L.every(i=>act(g,i)!=null);
+if(g.ph==='role'&&late)return go(g,'night',45);
+if(g.ph==='night'&&(late||all)){
+const get=(i,x)=>{const v=String((i&&act(g,i))||'').split('|')[x||0];return v&&v!=='-'&&g.alive[v]?v:null};
+const m=L.filter(i=>maf(g.roles[i])),k=m.length<2?m[0]:who(g,'k')[0],q=m.length<2?m[0]:who(g,'q')[0];
+const saved=[...new Set(who(g,'d').map(i=>get(i)).filter(Boolean))];saved.forEach(i=>g.prot[i]=(g.prot[i]||0)+1);
+const dead=[get(k),...who(g,'s').map(i=>get(i))].filter(i=>i&&!saved.includes(i));
+who(g,'n').forEach(sn=>{const t=get(sn);if(t&&!g.shot[sn]){g.shot[sn]=1;dead.push('kqsj'.includes(g.roles[t])?t:sn)}});
+g.sil=get(q,m.length<2?1:0)||'';
+g.back='';const wt=who(g,'w')[0],rz=wt&&!g.witch&&act(g,wt),old=g.recent||[];g.recent=[];
+if(rz&&old.includes(rz)&&!g.alive[rz]){g.alive[rz]=1;g.witch=1;g.back=P()[rz]?.n||''}
+return kill(g,dead,'day');
+}
+if(g.ph==='drag'){const v=act(g,g.bomb);if(v!=null||late){if(v&&g.alive[v]){delete g.alive[v];g.msg+='، وسحب المتفجر: '+P()[v]?.n;g.recent=(g.recent||[]).concat(v);if(g.roles[v]==='b')g.bombs=(g.bombs||[]).concat(v)}return drag(g)}}
+if(g.ph==='talk'&&(late||act(g,g.order?.[g.turn])!=null)){g.turn++;return g.turn<(g.order||[]).length?go(g,'talk',T.talk):go(g,'open',T.open)}
+if(g.ph==='open'&&late){g.acc=[];return go(g,'vote1',T.vote)}
+if(g.ph==='vote1'&&(late||all)){const w=topVote(g);if(!w){g.msg='تعادل، ما طلع أحد';return kill(g,[],'night')}return judge(g,w)}
+if(g.ph==='defend'&&late)return go(g,g.acc.length>1?'final':'vote2',g.acc.length>1?20:T.vote);
+if(g.ph==='vote2'&&(late||all)){const w=topVote(g);if(!w)return kill(g,[],'night');return w===g.acc[0]?kill(g,[w],'night'):judge(g,w)}
+if(g.ph==='final'&&(late||all)){const w=topVote(g,g.acc);return kill(g,w?[w]:[],'night')}
+}
+function table(g){
+const h=g.hist||[],ids=Object.keys(P()),tot=i=>h.reduce((a,r)=>a+(r[i]||0),0),wins=i=>h.filter(r=>r[i]).length;
+ids.sort((a,b)=>tot(b)-tot(a)||wins(b)-wins(a));
+return `<table><tr><th>اللاعب</th>${h.map((_,i)=>`<th>ج${i+1}</th>`).join('')}<th>المجموع</th></tr>${ids.map(i=>`<tr><td>${nm(i)}</td>${h.map(r=>`<td>${r[i]??'-'}</td>`).join('')}<td><b>${tot(i)}</b></td></tr>`).join('')}</table>`;
+}
+function draw(){
+const g=G(),s=JSON.stringify([g,D.players,D.a]);if(s===sig)return;sig=s;
+const isHost=g.host===me,n=Object.keys(P()).length,r=g.roles?.[me],live=!!g.alive?.[me],my=act(g,me),L=g.alive?alive(g):[];
+let h='',btn=[];
+const choose=(ids,skip,tag)=>{h+=ids.map(i=>`<button data-v="${i}" class="${my===i?'on':''}" ${my!=null?'disabled':''}>${nm(i)}${tag?tag(i):''}</button>`).join('')+(skip?`<button data-v="-" class="${my==='-'?'on':''}" ${my!=null?'disabled':''}>${skip}</button>`:'')};
+const hb=(id,t,f)=>{if(isHost){h+=`<button id="${id}">${t}</button>`;btn.push([id,f])}};
+if(g.ph==='lobby'){
+const link=location.origin+location.pathname+'?db='+encodeURIComponent(DB)+'&room='+room;
+h=`<p class="big">الغرفة ${room}</p><button id="cp">انسخ رابط الدعوة</button><p>${Object.keys(P()).map(nm).join('، ')} (${n})</p>`;
+btn.push(['cp',()=>navigator.clipboard?.writeText(link).then(()=>alert('انتسخ'),()=>prompt('الرابط',link))]);
+if(isHost)h+=[['talk','كلام كل لاعب'],['open','النقاش المفتوح'],['vote','التصويت'],['def','الدفاع']].map(([k,t])=>`<small>${t} (ثانية)</small><input type="number" data-t="${k}" value="${T[k]}">`).join('');
+if(isHost)h+='<p>المافيا 2 والمحقق 1 ثابتين</p>'+[['d','الأطباء',3],['s','المتسلسل',3],['n','القناص',3],['b','المتفجر',3],['j','المهرج',1],['w','الساحرة',1],['m','العمدة',1]].map(([k,t,x])=>`<small>${t}</small><input type="number" min="0" max="${x}" data-c="${k}" value="${C[k]}">`).join('');
+hb('st','ابدأ',()=>{if(n<4||n>15)return alert('من 4 إلى 15');if(deal(g))go(g,'role',15)});
+}else if(g.ph==='end'||g.ph==='over'){
+h=`<p class="big">${g.ph==='over'?'نهاية الگعدة':esc(g.result)}</p>${table(g)}`;
+if(g.ph==='end'){h+='<p>'+Object.keys(g.roles).map(i=>nm(i)+': '+R[g.roles[i]]).join('<br>')+'</p>';
+hb('nx','جولة جديدة',()=>{if(deal(g))go(g,'role',15)});hb('ov','إنهاء الگعدة',()=>{if(confirm('تنهون الگعدة؟'))go(g,'over')})}
+}else if(!r){h='<p>الجولة شغالة، تدخل بالجولة الجاية</p>'}
+else{
+h=`<small>دورك: ${R[r]}${live?'':' (ميت، تفرّج بس)'}</small>`;
+const mate=maf(r)&&Object.keys(g.roles).find(i=>i!==me&&maf(g.roles[i]));
+if(mate)h+=`<br><small>شريكك: ${nm(mate)}</small>`;
+if(g.ph==='role')h+=`<p class="big">${R[r]}</p>`;
+if(g.ph==='night'){h+=`<p>الليلة ${g.night}، اكتموا المايك</p>`;
+if(live){const prot=g.prot||{},others=L.filter(i=>i!==me),civ=L.filter(i=>!maf(g.roles[i])),solo=maf(r)&&L.filter(i=>maf(g.roles[i])).length<2;
+if(solo){if(my!=null)h+='<p>انرسل اختيارك</p>';else{const [st,k]=hold.split(':'),second=+st===g.step;h+=second?'<p>منو تسكّت؟</p>':'<p>منو تقتل؟</p>';h+=(second?others:civ).map(i=>`<button data-${second?'v="'+k+'|'+i+'"':'k="'+i+'"'}>${nm(i)}</button>`).join('')}}
+else if(r==='k'){h+='<p>منو تقتل؟</p>';choose(civ)}
+else if(r==='q'){h+='<p>منو تسكّت؟</p>';choose(others)}
 else if(r==='s'){h+='<p>منو تقتل؟</p>';choose(others)}
-else if(r==='d'){h+='<p>منو تحمي؟</p>';choose(L,'ما أحمي',i=>` 🛡️ ${prot[i]||0}/2`,i=>(prot[i]||0)>=2)}
-else if(r==='t'){h+='<p>منو تفحص؟</p>';choose(others);if(my&&my!=='-'){const targetRole=g.roles[my];h+=`<p class="big">${maf(targetRole)||targetRole==='s'?'نعم، قاتل':'لا، مو قاتل'}</p>`}}
+else if(r==='d'){h+='<p>منو تحمي؟</p>';choose(L,'ما أحمي',i=>` 🛡️ ${prot[i]||0}/2`);L.filter(i=>(prot[i]||0)>=2).forEach(i=>h=h.replace(`data-v="${i}"`,`data-v="${i}" disabled`))}
+else if(r==='t'){h+='<p>منو تفحص؟</p>';choose(others);if(my)h+=`<p class="big">${maf(g.roles[my])||g.roles[my]==='s'?'نعم، قاتل':'لا، مو قاتل'}</p>`}
 else if(r==='w'&&!g.witch){h+='<p>منو ترجعين للحياة؟</p>';choose((g.recent||[]).filter(i=>!g.alive[i]),'ما أرجع أحد')}
 else if(r==='n'&&!g.shot?.[me]){h+='<p>تطلق؟</p>';choose(others,'ما أطلق')}
 else{h+='<p>منو تشك بيه؟ (ما يأثر)</p>';choose(others)}
@@ -17,8 +162,8 @@ $('v').innerHTML=h;
 btn.forEach(([id,f])=>$(id)&&($(id).onclick=f));
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>send(b.dataset.v));
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{hold=g.step+':'+b.dataset.k;sig='';draw()});
-document.querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>{C[e.dataset.c]=Math.max(0,Math.min(+e.max,+e.value||0));if(isHost)api('/g/cfg','PUT',{T,C}).catch(()=>{})});
-document.querySelectorAll('[data-t]').forEach(e=>e.onchange=()=>{T[e.dataset.t]=+e.value||T[e.dataset.t];if(isHost)api('/g/cfg','PUT',{T,C}).catch(()=>{})});
+document.querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>C[e.dataset.c]=Math.max(0,Math.min(+e.max,+e.value||0)));
+document.querySelectorAll('[data-t]').forEach(e=>e.onchange=()=>T[e.dataset.t]=+e.value||T[e.dataset.t]);
 }
 home();
 </script></body></html>
