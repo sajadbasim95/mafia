@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>مافيا العراق</title>
+<style>
+:root{
+  --bg:#0d121a;
+  --panel:#151d2b;
+  --panel2:#1b2536;
+  --line:#3a4a63;
+  --gold:#e5b964;
+  --gold-dim:#9e7b38;
+  --txt:#f1f5f9;
+  --mut:#9fb0c7;
+  --accent:#4f8cff;
+  --accent-bg:#16243b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background-color:#0d121a;
+  background-image:radial-gradient(circle at 50% 0%,rgba(229,185,100,.14),transparent 55%),linear-gradient(180deg,#0b0f16 0%,#101824 55%,#0a0e15 100%);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+}
+body.role-k{--accent:#e54853;--accent-bg:#2a0f14;background-image:radial-gradient(circle at 50% 0%,rgba(190,32,48,.28),transparent 60%),linear-gradient(180deg,#16080b,#0b0507)}
+body.role-q{--accent:#c44f72;--accent-bg:#26101b;background-image:radial-gradient(circle at 50% 0%,rgba(160,40,95,.28),transparent 60%),linear-gradient(180deg,#160911,#0a060a)}
+body.role-s{--accent:#ff3b3b;--accent-bg:#240808;background-image:radial-gradient(circle at 50% 0%,rgba(170,15,20,.32),transparent 60%),linear-gradient(180deg,#120506,#060304)}
+body.role-j{--accent:#d66bff;--accent-bg:#25122e;background-image:radial-gradient(circle at 50% 0%,rgba(165,65,220,.26),transparent 60%),linear-gradient(180deg,#130a1a,#09060d)}
+body.role-d{--accent:#3dd69b;--accent-bg:#0c2620;background-image:radial-gradient(circle at 50% 0%,rgba(28,155,115,.26),transparent 60%),linear-gradient(180deg,#071815,#050d0c)}
+body.role-t{--accent:#56b4ff;--accent-bg:#0f2036;background-image:radial-gradient(circle at 50% 0%,rgba(45,130,220,.26),transparent 60%),linear-gradient(180deg,#081321,#060a12)}
+body.role-n{--accent:#9bbf65;--accent-bg:#1c2514;background-image:radial-gradient(circle at 50% 0%,rgba(120,150,70,.24),transparent 60%),linear-gradient(180deg,#10170c,#070a06)}
+body.role-b{--accent:#ff8a3d;--accent-bg:#2b170b;background-image:radial-gradient(circle at 50% 0%,rgba(220,100,30,.28),transparent 60%),linear-gradient(180deg,#180c06,#0c0604)}
+body.role-w{--accent:#a77bff;--accent-bg:#1e1333;background-image:radial-gradient(circle at 50% 0%,rgba(125,75,220,.28),transparent 60%),linear-gradient(180deg,#10091c,#08050f)}
+body.role-m{--accent:#f0c25c;--accent-bg:#29200c;background-image:radial-gradient(circle at 50% 0%,rgba(225,175,65,.26),transparent 60%),linear-gradient(180deg,#171207,#0a0804)}
+body.role-c{--accent:#7ea2cc;--accent-bg:#182330;background-image:radial-gradient(circle at 50% 0%,rgba(100,140,190,.2),transparent 60%),linear-gradient(180deg,#0d141d,#080d14)}
+body.is-dead{opacity:.82}
+
+main{max-width:460px;margin:0 auto;padding:14px 14px 32px}
+.brand{text-align:center;margin:4px 0 12px}
+.brand h1{margin:0;font-size:32px;font-weight:900;color:#f3cb74;letter-spacing:.4px}
+.orn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:2px;color:var(--gold-dim);font-size:12px}
+.orn::before,.orn::after{content:"";height:1px;width:64px;background:var(--gold-dim);opacity:.55}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel);border:1px solid rgba(229,185,100,.32);
+  border-radius:16px;padding:8px 14px;margin-bottom:12px;
+}
+.meta{font-size:13px;color:var(--mut)}
+.meta b{color:var(--gold)}
+.timer-ring{
+  width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:21px;font-weight:900;color:#ffe6ad;
+  background:#0f1622;border:2px solid var(--gold);flex-shrink:0;
+}
+.timer-ring.empty{opacity:.3;border-color:var(--line)}
+.timer-ring.low{border-color:#ff5454;color:#ffd0d0}
+
+.card{
+  background:var(--panel2);border:1px solid rgba(120,145,185,.28);
+  border-radius:18px;padding:16px;margin:10px 0;
+}
+.role-card{
+  display:flex;align-items:center;gap:14px;
+  background:var(--accent-bg);border:1.5px solid var(--accent);
+}
+.role-card.big-role{flex-direction:column;text-align:center;padding:22px 16px}
+.avatar-box{
+  width:78px;height:78px;border-radius:16px;flex-shrink:0;
+  border:1.5px solid var(--accent);background:#0a0e16;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.role-card.big-role .avatar-box{width:128px;height:128px;border-radius:22px}
+.avatar-box svg{width:86%;height:86%;display:block}
+.role-info{flex:1;min-width:0}
+.role-label{font-size:13px;color:#cbd5e1;display:block}
+.role-title{font-size:26px;font-weight:900;line-height:1.25;margin:2px 0;color:var(--accent)}
+.role-card.big-role .role-title{font-size:34px}
+.role-k .role-title,.role-s .role-title{letter-spacing:.4px}
+.role-team{
+  display:inline-block;font-size:12px;color:#e2e8f0;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  padding:2px 10px;border-radius:999px;margin-top:4px;
+}
+
+.status-banner{
+  padding:12px 14px;border-radius:14px;margin:10px 0;
+  font-weight:700;font-size:16px;text-align:center;
+  background:#182436;border:1px solid rgba(229,185,100,.28);
+}
+.status-banner.safe{border-color:#3ec98c;background:#11362c;color:#c8ffe6}
+.status-banner.danger{border-color:#e54853;background:#3a1118;color:#ffd6da}
+.status-banner.turn{border-color:var(--gold);background:#2e2512;color:#ffebc0;font-size:19px}
+
+button,input{
+  font:inherit;width:100%;margin:6px 0;padding:12px 14px;border-radius:12px;
+  border:1px solid #3c4d66;background:#1c2636;color:#fff;
+}
+input:focus{outline:none;border-color:var(--gold)}
+button{font-weight:700;cursor:pointer;background:#243247;border-color:rgba(155,180,220,.32)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:#e5b964;color:#141007;border-color:#ffe49c}
+button.danger{background:#b43440;border-color:#ff7b86;color:#fff}
+button.on{background:#c93e4b;border-color:#ff8a95;color:#fff}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid label{display:block;font-size:12px;color:var(--mut)}
+.grid input{margin:2px 0 0;padding:8px 10px}
+.pill-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill{padding:4px 10px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.big{font-size:24px;font-weight:900;text-align:center;margin:6px 0;color:#ffe6ad}
+.sub{font-size:13px;color:var(--mut);text-align:center;margin:4px 0}
+.note{font-size:13px;color:#cbd5e1;background:rgba(255,255,255,.06);border-right:3px solid var(--accent);padding:8px 10px;border-radius:8px;margin:8px 0}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:14px;margin-top:8px}
+th,td{border:1px solid rgba(150,170,200,.24);padding:7px 4px}
+th{background:rgba(229,185,100,.16);color:#ffe4a3}
+.err{color:#ff8e96;font-size:13px;text-align:center;min-height:18px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <h1>مافيا العراق</h1>
+    <div class="orn"><span>◆</span></div>
+  </div>
+  <div id="top" class="topbar" style="display:none">
+    <div class="meta" id="meta"></div>
+    <div class="timer-ring empty" id="tm">--</div>
+  </div>
+  <div id="v"></div>
+</main>
+<script>
+(function(){
+const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
+const R={
+  k:'مافيا (قاتل)',q:'مافيا (مسكّت)',s:'قاتل متسلسل',j:'مهرج',
+  d:'طبيب',t:'محقق',n:'قناص',b:'متفجر',w:'ساحرة',m:'عمدة',c:'مواطن'
+};
+const TEAM={
+  k:'المافيا',q:'المافيا',s:'مستقل (منفرد)',j:'مستقل (منفرد)',
+  d:'المواطنون',t:'المواطنون',n:'المواطنون',b:'المواطنون',w:'المواطنون',m:'المواطنون',c:'المواطنون'
+};
+const ART={
+  k:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#3a0a10"/><path d="M12 58c2-12 9-18 20-18s18 6 20 18" fill="#17171d"/><path d="M22 41l10 15 10-15" fill="#6b111b"/><circle cx="32" cy="27" r="9.5" fill="#c99b82"/><path d="M20 24c2-8 22-8 24 0-4-3-20-3-24 0z" fill="#15151b"/><path d="M26 27h4M34 27h4" stroke="#ff3d4d" stroke-width="2.4" stroke-linecap="round"/><path d="M38 36l11 2" stroke="#d8dde6" stroke-width="2.2"/><circle cx="50" cy="38" r="2.2" fill="#ff7338"/></svg>',
+  q:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a0f20"/><path d="M12 58c2-12 9-18 20-18s18 6 20 18" fill="#1c1119"/><circle cx="32" cy="27" r="10" fill="#c89d86"/><path d="M22 25c2-9 18-9 20 0-4-3-16-3-20 0z" fill="#1a1218"/><path d="M26 26h3M35 26h3" stroke="#ff82ad" stroke-width="2.2" stroke-linecap="round"/><path d="M32 30v12" stroke="#e8a4bc" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  s:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1b0709"/><path d="M8 58c2-15 10-22 24-22s22 7 24 22" fill="#111"/><circle cx="32" cy="29" r="10" fill="#8f6b5d"/><path d="M18 30c0-12 6-20 14-20s14 8 14 20" fill="none" stroke="#6d2228" stroke-width="4"/><path d="M26 29h3M35 29h3" stroke="#ff2e2e" stroke-width="2.4" stroke-linecap="round"/><path d="M47 40l-5 15" stroke="#d5dde6" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  j:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#261233"/><path d="M14 58c2-11 9-16 18-16s16 5 18 16" fill="#5e248a"/><circle cx="32" cy="30" r="11" fill="#f0d5c8"/><path d="M19 25c3-10 8-12 13-6 5-6 10-4 13 6" fill="#d945ff"/><circle cx="27" cy="29" r="2" fill="#1e1028"/><circle cx="37" cy="29" r="2" fill="#1e1028"/><path d="M26 34c3 5 9 5 12 0" stroke="#e03a6b" stroke-width="2.6" fill="none"/></svg>',
+  d:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0d2e27"/><path d="M12 58c2-12 9-18 20-18s18 6 20 18" fill="#e6f0ee"/><circle cx="32" cy="26" r="10" fill="#d9ad92"/><path d="M24 41c-2 8 1 13 8 13s10-5 8-13" fill="none" stroke="#3dd69b" stroke-width="2.6"/><path d="M29 26h6M32 23v6" stroke="#1f2933" stroke-width="2"/></svg>',
+  t:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0f233b"/><path d="M12 58c2-12 9-18 20-18s18 6 20 18" fill="#7c6d58"/><circle cx="32" cy="26" r="10" fill="#d3a387"/><circle cx="43" cy="36" r="7" fill="#1d446e" stroke="#8bd0ff" stroke-width="2.2"/><path d="M48 41l6 6" stroke="#c7a069" stroke-width="3"/></svg>',
+  n:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1d2614"/><circle cx="32" cy="32" r="20" fill="none" stroke="#9bbf65" stroke-width="2"/><path d="M32 8v12M32 44v12M8 32h12M44 32h12" stroke="#9bbf65" stroke-width="2.2"/><circle cx="32" cy="32" r="4.5" fill="#e54853"/></svg>',
+  b:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2c160b"/><circle cx="30" cy="36" r="15" fill="#1e222b" stroke="#ff8a3d" stroke-width="2"/><rect x="26" y="18" width="8" height="6" rx="2" fill="#464d5c"/><circle cx="44" cy="14" r="4.5" fill="#ff9f38"/></svg>',
+  w:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1d1233"/><path d="M14 58c3-13 9-18 18-18s15 5 18 18" fill="#2e1852"/><circle cx="32" cy="30" r="9.5" fill="#dfc0b0"/><path d="M16 25h32l-16-14z" fill="#3b1d6b" stroke="#a77bff" stroke-width="1.4"/><circle cx="44" cy="40" r="6" fill="#62ffe7"/></svg>',
+  m:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2a200c"/><path d="M10 58c2-13 10-19 22-19s20 6 22 19" fill="#1e2430"/><circle cx="32" cy="26" r="10" fill="#dbb396"/><path d="M22 39l10 14 10-14" fill="#f0c25c"/><circle cx="44" cy="47" r="3.5" fill="#f0c25c"/></svg>',
+  c:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1c2736"/><path d="M12 58c2-12 9-18 20-18s18 6 20 18" fill="#2c3e54"/><circle cx="32" cy="26" r="10" fill="#d6a88c"/><path d="M27 26h2M35 26h2" stroke="#1e2026" stroke-width="2.2"/></svg>'
+};
+const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const ls=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
+let DB=Q.get('db')||ls('mdb')||'',room=Q.get('room')||'',me=ls('mid')||Math.random().toString(36).slice(2,10);ls('mid',me);
+let D={},sig='',step=-1,until=0,busy=false,T={talk:60,open:180,vote:30,def:45},C={d:1,s:1,n:1,b:1,j:0,w:0,m:0},hold='',advancing=false,timerId=null;
+
+const api=async(p,m,b)=>{
+  const r=await fetch(`${DB}/rooms/${room}${p}.json`,{method:m||'GET',body:b===undefined?undefined:JSON.stringify(b),cache:'no-store'});
+  if(!r.ok){if(r.status===404)return null;throw new Error('HTTP '+r.status)}
+  return r.json();
+};
+const patch=(p,b)=>api(p,'PATCH',b);
+const P=()=>D.players||{},G=()=>D.g,nm=i=>esc(P()[i]?.n||'؟');
+const alive=g=>Object.keys(g.alive||{}),maf=r=>r==='k'||r==='q';
+const who=(g,r)=>alive(g).filter(i=>g.roles[i]===r);
+
+function roleCard(r,big){
+  return `<div class="card role-card role-${r} ${big?'big-role':''}">
+    <div class="avatar-box">${ART[r]||ART.c}</div>
+    <div class="role-info">
+      <span class="role-label">أنت:</span>
+      <div class="role-title">${R[r]||r}</div>
+      <div class="role-team">الفريق: ${TEAM[r]||'المواطنون'}</div>
+    </div>
+  </div>`;
+}
+
+function home(err){
+  document.body.className='';
+  $('top').style.display='none';
+  $('v').innerHTML=`<div class="card">
+    <p class="big">دخول اللعبة</p>
+    <div class="err">${esc(err||'')}</div>
+    ${DB&&Q.get('db')?'':`<input id="db" dir="ltr" placeholder="رابط قاعدة البيانات (Firebase)" value="${esc(DB)}">`}
+    <input id="nn" placeholder="اكتب اسمك هنا" maxlength="14" autocomplete="nickname" value="${esc(ls('mn')||'')}">
+    <input id="rc" placeholder="رمز الغرفة (للانضمام فقط)" inputmode="numeric" value="${esc(room)}">
+    <button id="jn" class="primary">انضم للغرفة</button>
+    <button id="mk">سوّي غرفة جديدة</button>
+  </div>`;
+  $('jn').onclick=()=>enter(false);
+  $('mk').onclick=()=>enter(true);
+}
+
+async function enter(create){
+  const nEl=$('nn');
+  const n=nEl?nEl.value.trim():'';
+  if($('db'))DB=$('db').value.trim().replace(/\/+$/,'');
+  room=create?String(1000+Math.random()*9000|0):($('rc')?$('rc').value.trim():room);
+  if(!n)return home('اكتب اسمك أولاً');
+  if(!DB)return home('اكتب رابط قاعدة البيانات');
+  if(!create&&!room)return home('اكتب رمز الغرفة للانضمام');
+  try{
+    const x=await api('');
+    if(!create&&!x)return home('ماكو غرفة بهذا الرمز');
+    if(create)await api('','PUT',{g:{host:me,ph:'lobby',step:0,cfg:{T,C}}});
+    await api('/players/'+me,'PUT',{n});
+    ls('mn',n);ls('mdb',DB);
+    if(navigator.wakeLock&&navigator.wakeLock.request){navigator.wakeLock.request('screen').catch(()=>{})}
+    clearTimeout(timerId);
+    loop();
+  }catch(e){home('ما گدرت أتصل بقاعدة البيانات')}
+}
+
+async function loop(){
+  if(!busy){
+    busy=true;
+    try{
+      D=await api('')||{};
+      const g=G();
+      if(g){
+        if(g.cfg){T=Object.assign({},T,g.cfg.T||{});C=Object.assign({},C,g.cfg.C||{})}
+        if(g.step!==step){step=g.step;until=g.sec?Date.now()+g.sec*1000:0;hold='';advancing=false}
+        if(g.host===me&&!advancing)await host(g);
+        draw();
+      }
+    }catch(e){}
+    busy=false;
+  }
+  const tm=$('tm');
+  if(until){
+    const left=Math.max(0,Math.ceil((until-Date.now())/1000));
+    tm.textContent=left;
+    tm.className='timer-ring'+(left<=10?' low':'');
+  }else{
+    tm.textContent='--';
+    tm.className='timer-ring empty';
+  }
+  timerId=setTimeout(loop,1000);
+}
+
+const send=async v=>{
+  const g=G();if(!g)return;
+  const a={s:g.step,v};
+  (D.a||(D.a={}))[me]=a;
+  sig='';draw();
+  try{await api('/a/'+me,'PUT',a)}
+  catch(e){alert('ما وصل اختيارك، حاول مرة ثانية');delete D.a[me];sig='';draw()}
+};
+const act=(g,i)=>{const a=D.a?.[i];return a&&a.s===g.step?a.v:null};
+async function go(g,ph,sec){
+  if(advancing)return;
+  advancing=true;
+  g.ph=ph;g.sec=sec||0;g.step=(g.step||0)+1;
+  until=sec?Date.now()+sec*1000:0;step=g.step;
+  try{await api('/g','PUT',g)}finally{advancing=false}
+}
+function deal(g){
+  const ids=Object.keys(P()),n=ids.length,r=['k','q','t'];
+  for(const x in C)for(let i=0;i<C[x];i++)r.push(x);
+  if(r.length>n){alert('الأدوار '+r.length+' أكثر من اللاعبين '+n);return false}
+  while(r.length<n)r.push('c');
+  for(let i=n-1;i;i--){const x=Math.random()*(i+1)|0;[r[i],r[x]]=[r[x],r[i]]}
+  g.roles={};g.alive={};
+  ids.forEach((id,i)=>{g.roles[id]=r[i];g.alive[id]=1});
+  g.cfg={T,C};
+  g.prot={};g.defended={};g.shot={};g.night=1;g.sil='';g.msg='';g.result='';
+  g.bombs=[];g.recent=[];g.back='';g.witch=0;g.mayor='';g.rid=Math.random();g.acc=[];
+  return true;
+}
+function finish(g,title,ids,v){
+  const h={};Object.keys(g.roles).forEach(i=>h[i]=0);ids.forEach(i=>h[i]=v);
+  g.hist=(g.hist||[]).concat([h]);g.result=title;
+  return go(g,'end');
+}
+function check(g){
+  const L=alive(g),m=L.filter(i=>maf(g.roles[i])).length,s=who(g,'s'),all=Object.keys(g.roles),team=f=>all.filter(i=>f(g.roles[i]));
+  if(!L.length)return finish(g,'ماتوا الكل',[],0);
+  if(!m&&!s.length)return finish(g,'فاز المواطنون',team(r=>'dtnbcwm'.includes(r)),1);
+  if(s.length&&L.length<=2)return finish(g,'فاز المتسلسل',s,3);
+  if(m&&L.length-m<=2)return finish(g,'فازت المافيا',team(maf),2);
+}
+async function kill(g,ids,next){
+  ids=[...new Set(ids)].filter(i=>g.alive[i]);
+  ids.forEach(i=>delete g.alive[i]);
+  g.recent=(g.recent||[]).concat(ids);
+  g.msg=ids.length?'مات: '+ids.map(i=>P()[i]?.n).join('، '):'ما مات أحد';
+  g.next=next;
+  g.bombs=ids.filter(i=>g.roles[i]==='b');
+  return drag(g);
+}
+function drag(g){
+  g.bombs=g.bombs||[];
+  if(g.bombs.length&&alive(g).length){g.bomb=g.bombs.shift();return go(g,'drag',20)}
+  return after(g);
+}
+async function after(g){
+  const f=check(g);if(f)return f;
+  if(g.next==='night'){g.night++;g.sil='';return go(g,'night',45)}
+  g.order=alive(g).filter(i=>i!==g.sil);g.turn=0;
+  return go(g,'talk',T.talk);
+}
+function topVote(g,only){
+  const c={};
+  alive(g).forEach(i=>{
+    const v=act(g,i);
+    if(v&&g.alive[v]&&v!==i&&(!only||only.includes(v)))c[v]=(c[v]||0)+(i===g.mayor?3:1);
+  });
+  const max=Math.max(0,...Object.values(c)),w=Object.keys(c).filter(i=>c[i]===max);
+  return w.length===1?w[0]:null;
+}
+function judge(g,w){
+  if(g.roles[w]==='j'){delete g.alive[w];return finish(g,'فاز المهرج',[w],3)}
+  if(g.defended[w]||w===g.sil)return kill(g,[w],'night');
+  g.defended[w]=1;g.acc=(g.acc||[]).concat(w);
+  return go(g,'defend',T.def);
+}
+async function host(g){
+  if(g.ph==='lobby'||g.ph==='end'||g.ph==='over')return;
+  g.shot=g.shot||{};g.alive=g.alive||{};g.prot=g.prot||{};g.defended=g.defended||{};
+  const rv=D.rev;
+  if(rv&&!g.mayor&&rv.r===g.rid&&g.roles[rv.id]==='m'&&g.alive[rv.id]){
+    g.mayor=rv.id;await patch('/g',{mayor:rv.id});
+  }
+  const late=until&&Date.now()>=until,L=alive(g),all=L.every(i=>act(g,i)!=null);
+  if(g.ph==='role'&&late)return go(g,'night',45);
+  if(g.ph==='night'&&(late||all)){
+    const get=(i,x)=>{const v=String((i&&act(g,i))||'').split('|')[x||0];return v&&v!=='-'&&g.alive[v]?v:null};
+    const m=L.filter(i=>maf(g.roles[i])),k=m.length<2?m[0]:who(g,'k')[0],q=m.length<2?m[0]:who(g,'q')[0];
+    const saved=[...new Set(who(g,'d').map(i=>get(i)).filter(Boolean))];
+    saved.forEach(i=>g.prot[i]=(g.prot[i]||0)+1);
+    const dead=[get(k),...who(g,'s').map(i=>get(i))].filter(i=>i&&!saved.includes(i));
+    who(g,'n').forEach(sn=>{
+      const t=get(sn);
+      if(t&&!g.shot[sn]){
+        g.shot[sn]=1;
+        const victim='kqsj'.includes(g.roles[t])?t:sn;
+        if(!saved.includes(victim))dead.push(victim);
+      }
+    });
+    g.sil=get(q,m.length<2?1:0)||'';
+    g.back='';
+    const wt=who(g,'w')[0],rz=wt&&!g.witch&&act(g,wt),old=g.recent||[];
+    g.recent=[];
+    if(rz&&old.includes(rz)&&!g.alive[rz]){g.alive[rz]=1;g.witch=1;g.back=P()[rz]?.n||''}
+    return kill(g,dead,'day');
+  }
+  if(g.ph==='drag'){
+    const v=act(g,g.bomb);
+    if(v!=null||late){
+      if(v&&v!=='-'&&g.alive[v]){
+        delete g.alive[v];
+        g.msg+='، وسحب المتفجر: '+P()[v]?.n;
+        g.recent=(g.recent||[]).concat(v);
+        if(g.roles[v]==='b')g.bombs=(g.bombs||[]).concat(v);
+      }
+      return drag(g);
+    }
+  }
+  if(g.ph==='talk'&&(late||act(g,g.order?.[g.turn])!=null)){
+    g.turn++;
+    return g.turn<(g.order||[]).length?go(g,'talk',T.talk):go(g,'open',T.open);
+  }
+  if(g.ph==='open'&&late){g.acc=[];return go(g,'vote1',T.vote)}
+  if(g.ph==='vote1'&&(late||all)){
+    const w=topVote(g);
+    if(!w){g.msg='تعادل، ما طلع أحد';return kill(g,[],'night')}
+    return judge(g,w);
+  }
+  if(g.ph==='defend'&&late)return go(g,g.acc.length>1?'final':'vote2',g.acc.length>1?20:T.vote);
+  if(g.ph==='vote2'&&(late||all)){
+    const w=topVote(g);
+    if(!w)return kill(g,[],'night');
+    return w===g.acc[0]?kill(g,[w],'night'):judge(g,w);
+  }
+  if(g.ph==='final'&&(late||all)){
+    const w=topVote(g,g.acc);
+    return kill(g,w?[w]:[],'night');
+  }
+}
+
+function table(g){
+  const h=g.hist||[],ids=Object.keys(P()),tot=i=>h.reduce((a,r)=>a+(r[i]||0),0),wins=i=>h.filter(r=>r[i]).length;
+  ids.sort((a,b)=>tot(b)-tot(a)||wins(b)-wins(a));
+  return `<table><tr><th>اللاعب</th>${h.map((_,i)=>`<th>ج${i+1}</th>`).join('')}<th>المجموع</th></tr>${ids.map(i=>`<tr><td>${nm(i)}</td>${h.map(r=>`<td>${r[i]??'-'}</td>`).join('')}<td><b>${tot(i)}</b></td></tr>`).join('')}</table>`;
+}
+
+function fmtMateChoice(x){
+  const parts=String(x).split('|').filter(Boolean);
+  if(!parts.length)return '';
+  if(parts.length===1)return parts[0]==='-'?'ما اختار':nm(parts[0]);
+  return `قتل: ${parts[0]==='-'?'لا':nm(parts[0])} | تسكيت: ${parts[1]==='-'?'لا':nm(parts[1])}`;
+}
+
+function draw(){
+  const g=G();if(!g)return;
+  const s=JSON.stringify([g,D.players,D.a,hold]);
+  if(s===sig)return;sig=s;
+  const isHost=g.host===me,n=Object.keys(P()).length,r=g.roles?.[me],live=!!g.alive?.[me],my=act(g,me),L=g.alive?alive(g):[];
+  document.body.className=(r&&g.ph!=='lobby'?`role-${r}`:'')+(r&&!live&&g.ph!=='end'&&g.ph!=='over'?' is-dead':'');
+  $('top').style.display='flex';
+  const phLabel={lobby:'غرفة الانتظار',role:'توزيع الأدوار',night:`الليلة ${g.night||1}`,drag:'انتقام المتفجر',talk:'وقت الكلام',open:'نقاش مفتوح',vote1:'التصويت الأول',defend:'الدفاع عن النفس',vote2:'التصويت الثاني',final:'التصويت النهائي',end:'نهاية الجولة',over:'نهاية الگعدة'}[g.ph]||g.ph;
+  $('meta').innerHTML=`غرفة: <b>${esc(room)}</b> &nbsp;|&nbsp; ${phLabel}<br>اللاعبين: <b>${n}</b>${r?` &nbsp;|&nbsp; ${live?'عايش':'ميت'}`:''}`;
+
+  let h='',btn=[];
+  const choose=(ids,skip,tag,disFn)=>{
+    h+=ids.map(i=>{
+      const off=my!=null||(disFn&&disFn(i));
+      return `<button data-v="${i}" class="${my===i?'on':''}" ${off?'disabled':''}>${nm(i)}${tag?tag(i):''}</button>`;
+    }).join('')+(skip?`<button data-v="-" class="${my==='-'?'on':''}" ${my!=null?'disabled':''}>${skip}</button>`:'');
+  };
+  const hb=(id,t,f,cls)=>{if(isHost){h+=`<button id="${id}" class="${cls||''}">${t}</button>`;btn.push([id,f])}};
+
+  if(g.ph==='lobby'){
+    const link=location.origin+location.pathname+'?db='+encodeURIComponent(DB)+'&room='+encodeURIComponent(room);
+    h+=`<div class="card">
+      <p class="big">الغرفة ${esc(room)}</p>
+      <div class="pill-list">${Object.keys(P()).map(i=>`<span class="pill">${nm(i)}</span>`).join('')}</div>
+      <button id="cp">انسخ رابط الدعوة</button>
+    </div>`;
+    btn.push(['cp',()=>navigator.clipboard?.writeText(link).then(()=>alert('انتسخ الرابط'),()=>prompt('الرابط',link))]);
+    if(isHost){
+      h+=`<div class="card"><div class="sub" style="margin-bottom:6px">الأوقات (بالثانية)</div><div class="grid">`+
+      [['talk','كلام كل لاعب'],['open','النقاش المفتوح'],['vote','التصويت'],['def','الدفاع']].map(([k,t])=>`<label>${t}<input type="number" data-t="${k}" value="${T[k]}"></label>`).join('')+
+      `</div><div class="sub" style="margin:12px 0 6px">الأدوار (المافيا 2 والمحقق 1 ثابتين)</div><div class="grid">`+
+      [['d','الأطباء',3],['s','المتسلسل',3],['n','القناص',3],['b','المتفجر',3],['j','المهرج',1],['w','الساحرة',1],['m','العمدة',1]].map(([k,t,x])=>`<label>${t}<input type="number" min="0" max="${x}" data-c="${k}" value="${C[k]}"></label>`).join('')+
+      `</div></div>`;
+      hb('st','ابدأ اللعبة',()=>{if(n<4||n>15)return alert('عدد اللاعبين من 4 إلى 15');if(deal(g))go(g,'role',15)},'primary');
+    }
+  }else if(g.ph==='end'||g.ph==='over'){
+    h+=`<div class="card"><p class="big">${g.ph==='over'?'نهاية الگعدة':esc(g.result)}</p>${table(g)}</div>`;
+    if(g.ph==='end'){
+      h+=`<div class="card"><div class="sub">الأدوار بهذه الجولة</div><div class="pill-list">`+
+      Object.keys(g.roles).map(i=>`<span class="pill">${nm(i)}: <b>${R[g.roles[i]]}</b></span>`).join('')+`</div></div>`;
+      hb('nx','جولة جديدة',()=>{if(deal(g))go(g,'role',15)},'primary');
+      hb('ov','إنهاء الگعدة',()=>{if(confirm('تنهون الگعدة؟'))go(g,'over')},'danger');
+    }
+  }else if(!r){
+    h+=`<div class="card"><p class="sub">الجولة شغالة هسة، تدخل وياهم بالجولة الجاية.</p></div>`;
+  }else{
+    h+=roleCard(r,g.ph==='role');
+    const mate=maf(r)&&Object.keys(g.roles).find(i=>i!==me&&maf(g.roles[i]));
+    if(mate)h+=`<div class="note">شريكك بالمافيا: <b>${nm(mate)}</b>${g.alive[mate]?'':' (ميت)'}</div>`;
+
+    if(g.ph==='night'){
+      h+=`<div class="card"><div class="sub">الليلة ${g.night} — اكتموا المايك واختاروا بهدوء</div>`;
+      if(live){
+        const prot=g.prot||{},others=L.filter(i=>i!==me),civ=L.filter(i=>!maf(g.roles[i])),solo=maf(r)&&L.filter(i=>maf(g.roles[i])).length<2;
+        if(solo){
+          if(my!=null)h+='<div class="status-banner safe">انرسل اختيارك</div>';
+          else{
+            const [st,k]=hold.split(':'),second=+st===g.step;
+            h+=`<p class="big">${second?'منو تسكّت؟':'منو تقتل؟'}</p>`;
+            h+=(second?others:civ).map(i=>`<button data-${second?'v="'+k+'|'+i+'"':'k="'+i+'"'}>${nm(i)}</button>`).join('');
+          }
+        }
+        else if(r==='k'){h+='<p class="big">منو تقتل؟</p>';choose(civ)}
+        else if(r==='q'){h+='<p class="big">منو تسكّت؟</p>';choose(others)}
+        else if(r==='s'){h+='<p class="big">منو تقتل؟</p>';choose(others)}
+        else if(r==='d'){h+='<p class="big">منو تحمي؟</p>';choose(L,'ما أحمي',i=>` (${prot[i]||0}/2)`,i=>(prot[i]||0)>=2)}
+        else if(r==='t'){h+='<p class="big">منو تفحص؟</p>';choose(others);if(my&&my!=='-')h+=`<div class="status-banner ${maf(g.roles[my])||g.roles[my]==='s'?'danger':'safe'}">${maf(g.roles[my])||g.roles[my]==='s'?'نعم، قاتل':'لا، مو قاتل'}</div>`}
+        else if(r==='w'&&!g.witch){h+='<p class="big">منو ترجعين للحياة؟</p>';choose((g.recent||[]).filter(i=>!g.alive[i]),'ما أرجع أحد')}
+        else if(r==='n'&&!g.shot?.[me]){h+='<p class="big">تطلق؟</p>';choose(others,'ما أطلق')}
+        else{h+='<p class="big">منو تشك بيه؟</p><div class="sub">(للتظاهر فقط، ما يأثر)</div>';choose(others)}
+        if(mate&&g.alive[mate]){
+          const x=act(g,mate);
+          if(x)h+=`<div class="note">شريكك اختار: <b>${fmtMateChoice(x)}</b></div>`;
+        }
+      }else{
+        h+=`<div class="sub">أنت ميت — تفرّج بصمت</div>`;
+      }
+      h+=`</div>`;
+    }
+
+    if(g.ph==='drag'){
+      h+=`<div class="status-banner danger">${esc(g.msg)}</div><div class="card"><div class="sub">المتفجر يختار منو يسحب</div>`;
+      if(g.bomb===me)choose(L,'ما أسحب');
+      h+=`</div>`;
+    }
+    if(['talk','open','vote1'].includes(g.ph)){
+      const noDead=(g.msg||'').includes('ما مات');
+      h+=`<div class="status-banner ${noDead?'safe':'danger'}">${esc(g.msg)}${g.sil?` &nbsp;|&nbsp; المسكوت: ${nm(g.sil)}`:''}</div>`;
+    }
+    if(g.ph!=='night'&&g.ph!=='role'){
+      if(g.back)h+=`<div class="status-banner safe">رجع للحياة: ${esc(g.back)}</div>`;
+      if(g.mayor)h+=`<div class="note">العمدة: <b>${nm(g.mayor)}</b> (صوته يحسب 3)</div>`;
+      else if(r==='m'&&live){h+=`<button id="my" class="primary">أنا العمدة — اكشف ورقتي</button>`;btn.push(['my',()=>api('/rev','PUT',{id:me,r:g.rid}).catch(()=>alert('حاول مرة ثانية'))])}
+    }
+    if(g.ph==='talk'){
+      const t=(g.order||[])[g.turn];
+      h+=`<div class="status-banner turn">دور: ${nm(t)}</div>`;
+      if(t===me){h+=`<button id="dn" class="primary">خلصت كلامي</button>`;btn.push(['dn',()=>send('-')])}
+    }
+    if(g.ph==='open')h+=`<div class="status-banner turn">نقاش مفتوح</div>`;
+    if(g.ph==='defend')h+=`<div class="status-banner turn">${nm(g.acc[g.acc.length-1])} يدافع عن نفسه</div>`;
+    if(g.ph.startsWith('vote')||g.ph==='final'){
+      h+=`<div class="card"><p class="big">${g.ph==='final'?'التصويت النهائي':g.ph==='vote2'?'التصويت الثاني':'التصويت'}</p><div class="sub">${g.ph==='final'?'لازم تختار أحد المتهمين':'تگدر تختار شخص واحد'}</div>`;
+      if(live)choose((g.ph==='final'?g.acc:L).filter(i=>i!==me));
+      h+=`</div>`;
+    }
+  }
+
+  $('v').innerHTML=h;
+  btn.forEach(([id,f])=>$(id)&&($(id).onclick=f));
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>send(b.dataset.v));
+  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{hold=g.step+':'+b.dataset.k;sig='';draw()});
+  document.querySelectorAll('[data-c]').forEach(e=>e.onchange=()=>{C[e.dataset.c]=Math.max(0,Math.min(+e.max,+e.value||0));if(isHost)patch('/g/cfg',{T,C})});
+  document.querySelectorAll('[data-t]').forEach(e=>e.onchange=()=>{T[e.dataset.t]=Math.max(5,+e.value||T[e.dataset.t]);if(isHost)patch('/g/cfg',{T,C})});
+}
+
+window.addEventListener('error',e=>{
+  const el=$('v');
+  if(el&&!el.innerHTML.trim())el.innerHTML=`<div class="card err">${esc(e.message||'خطأ في التشغيل')}</div>`;
+});
+home();
+})();
+</script>
+</body>
+</html>
